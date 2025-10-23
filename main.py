@@ -91,7 +91,7 @@ def process_pdf(pdf_path: str) -> bool:
     parser_class = detect_bank_parser(pdf_path)
     
     if parser_class is None:
-        print(f"❌ Could not detect bank for {os.path.basename(pdf_path)}")
+        print(f"ERROR: Could not detect bank for {os.path.basename(pdf_path)}")
         print("   The PDF might not be from a supported bank.")
         return False
     
@@ -106,7 +106,7 @@ def process_pdf(pdf_path: str) -> bool:
         return True
     
     except Exception as e:
-        print(f"❌ Error parsing {os.path.basename(pdf_path)}: {e}")
+        print(f"ERROR: Error parsing {os.path.basename(pdf_path)}: {e}")
         return False
 
 
@@ -151,8 +151,8 @@ def main():
     print("Summary")
     print("=" * 60)
     print(f"Total PDFs processed: {len(pdf_files)}")
-    print(f"✅ Successful: {successful}")
-    print(f"❌ Failed: {failed}")
+    print(f"Successful: {successful}")
+    print(f"Failed: {failed}")
     print("=" * 60)
 
 
